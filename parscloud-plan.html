@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParsCloud Price Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:12px;
+ background:#020817;color:#fff;
+ font-family:Vazirmatn,Tahoma,sans-serif;
+}
+.poster{
+ width:100%;max-width:1100px;margin:auto;
+ padding:22px;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%,#123c70 0%,transparent 40%),
+ radial-gradient(ellipse at 0% 100%,#092b50 0%,transparent 35%),
+ linear-gradient(145deg,#06162e,#020817);
+ border:2px solid #087bd2;
+ border-radius:24px;
+ box-shadow:0 0 35px #007bff35;
+}
+.header{text-align:center;padding:8px 0 20px}
+.logo{
+ direction:ltr;font-family:Arial,sans-serif;
+ font-size:clamp(38px,7vw,72px);
+ font-weight:900;letter-spacing:-3px;
+ text-shadow:0 0 22px #168cff;
+}
+.logo span{color:#168dff}
+.english{
+ direction:ltr;font:13px Arial,sans-serif;
+ letter-spacing:7px;color:#8fcfff;
+}
+.slogan{font-size:clamp(15px,2.5vw,23px);font-weight:800;margin-top:12px;color:#d7edff}
+.line{
+ height:2px;width:65%;margin:16px auto;
+ background:linear-gradient(90deg,transparent,#168fff,transparent)
+}
+.tables{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ direction:rtl;
+}
+.service{
+ min-width:0;padding:10px;
+ border:1px solid #168bdb;border-radius:15px;
+ background:#071a30eF;
+ box-shadow:0 0 18px #007bff20;
+}
+.service-title{
+ text-align:center;font-size:clamp(13px,2vw,21px);
+ font-weight:900;padding:10px 2px;
+ border-radius:10px;margin-bottom:9px;
+ background:linear-gradient(110deg,#103c38,#17664e);
+ border:1px solid #278c70;color:#86efcf;
+}
+table{width:100%;border-collapse:separate;border-spacing:0 5px;text-align:center}
+th{
+ padding:8px 2px;font-size:clamp(9px,1.3vw,12px);
+ color:#b9dcf5;background:#102b49;border-radius:7px;
+}
+td{
+ padding:10px 2px;font-size:clamp(10px,1.5vw,14px);
+ font-weight:700;background:#10243b;
+ border-top:1px solid #1b4264;border-bottom:1px solid #1b4264;
+}
+td:first-child{border-radius:0 8px 8px 0}
+td:last-child{border-radius:8px 0 0 8px}
+.volume{
+ direction:ltr;display:inline-block;
+ font:900 clamp(11px,1.7vw,15px) Arial,sans-serif;
+ white-space:nowrap;
+}
+.price{
+ direction:ltr;display:block;
+ font:900 clamp(11px,1.8vw,16px) Arial,sans-serif;
+ color:#7cf5c5;white-space:nowrap;
+}
+.old{
+ display:block;direction:ltr;
+ font:11px Arial,sans-serif;color:#c0ccda;
+ text-decoration:line-through;margin-top:3px;
+}
+.discount{
+ display:inline-block;margin-top:4px;padding:3px 5px;
+ border-radius:20px;background:#facc15;color:#241900;
+ font-size:clamp(8px,1.1vw,10px);font-weight:900;
+ white-space:nowrap;
+}
+.status{font-size:clamp(8px,1.1vw,11px);font-weight:900;white-space:nowrap}
+.gold td{background:linear-gradient(110deg,#392b0d,#614713);border-color:#d9a52d}
+.gold .price{color:#ffdb70}
+.purple td{background:linear-gradient(110deg,#29183e,#49296c);border-color:#a65ce7}
+.purple .price{color:#e2bdff}
+.red td{background:linear-gradient(110deg,#391322,#681c32);border-color:#ed526d}
+.red .price{color:#ff9aaf}
+.notice{
+ margin-top:17px;padding:14px;
+ border:1px solid #168bdb;border-radius:14px;
+ background:linear-gradient(120deg,#0d2540,#09182c);
+}
+.notice-title{
+ text-align:center;color:#ffd35c;
+ font-size:clamp(14px,2vw,19px);font-weight:900;margin-bottom:8px;
+}
+.notice-content{
+ display:grid;grid-template-columns:1.25fr 1fr;gap:12px;
+ align-items:center;
+}
+.notice-main{
+ font-size:clamp(10px,1.4vw,13px);
+ line-height:2.1;color:#e0edf8;
+}
+.notice-main strong{color:#ffd35c}
+.notice-list{
+ border-right:1px solid #168bdb;padding-right:12px;
+ font-size:clamp(9px,1.2vw,12px);
+ line-height:2;color:#d5e5f3;
+}
+.notice-list ol{margin:0;padding-right:18px}
+.notice-list li{margin-bottom:3px}
+.footer{
+ text-align:center;margin-top:17px;padding-top:13px;
+ border-top:1px solid #1b527e;
+ color:#c9e6ff;font-size:clamp(12px,1.7vw,15px);
+ font-weight:700;
+}
+.footer-brand{
+ direction:ltr;font:900 23px Arial,sans-serif;
+ color:#249cff;margin-top:6px;
+}
+
+/* موبایل: همچنان دو جدول کنار هم */
+@media(max-width:500px){
+ body{padding:3px}
+ .poster{padding:9px;border-radius:12px}
+ .tables{gap:6px}
+ .service{padding:5px;border-radius:9px}
+ .service-title{font-size:12px;padding:8px 1px}
+ th{font-size:8px;padding:6px 1px}
+ td{padding:8px 1px;font-size:9px}
+ .volume{font-size:10px}
+ .price{font-size:11px}
+ .old{font-size:9px}
+ .discount{font-size:8px;padding:2px 3px}
+ .status{font-size:8px}
+ .notice{padding:9px;margin-top:10px}
+ .notice-content{gap:7px}
+ .notice-main{font-size:9px}
+ .notice-list{font-size:8px;padding-right:7px}
+ .notice-title{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+<div class="poster">
+
+<header class="header">
+ <div class="logo">Pars<span>Cloud</span></div>
+ <div class="english">CLOUD SERVICES</div>
+ <div class="slogan">همراه مطمئن شما</div>
+ <div class="line"></div>
+</header>
+
+<div class="tables">
+
+<!-- جدول تانل -->
+<section class="service">
+ <div class="service-title">🚀 تعرفه سرویس تانل</div>
+ <table>
+ <thead><tr><th>حجم</th><th>قیمت (تومان)</th><th>وضعیت</th></tr></thead>
+ <tbody>
+ <tr><td><span class="volume">10GB</span></td><td><span class="price">70,000</span></td><td>—</td></tr>
+ <tr><td><span class="volume">20GB</span></td><td><span class="price">130,000</span></td><td>—</td></tr>
+ <tr><td><span class="volume">30GB</span></td><td><span class="price">190,000</span></td><td>—</td></tr>
+ <tr class="gold">
+ <td><span class="volume">50GB</span></td>
+ <td><span class="price">300,000</span><span class="old">315,000</span><span class="discount">۴.۷۶٪ تخفیف</span></td>
+ <td><span class="status">🔥 ویژه</span></td></tr>
+ <tr class="gold">
+ <td><span class="volume">100GB</span></td>
+ <td><span class="price">600,000</span><span class="old">630,000</span><span class="discount">۴.۷۶٪ تخفیف</span></td>
+ <td><span class="status">🔥 ویژه</span></td></tr>
+ <tr class="purple">
+ <td><span class="volume">150GB</span></td>
+ <td><span class="price">900,000</span><span class="old">945,000</span><span class="discount">۴.۷۶٪ تخفیف</span></td>
+ <td><span class="status">💎 اقتصادی</span></td></tr>
+ <tr class="red">
+ <td><span class="volume">200GB</span></td>
+ <td><span class="price">1,190,000</span><span class="old">1,260,000</span><span class="discount">۵.۵۶٪ تخفیف</span></td>
+ <td><span class="status">👑 حجم بالا</span></td></tr>
+ </tbody>
+ </table>
+</section>
+
+<!-- جدول مستقیم -->
+<section class="service">
+ <div class="service-title">⚡ تعرفه سرویس مستقیم</div>
+ <table>
+ <thead><tr><th>حجم</th><th>قیمت (تومان)</th><th>وضعیت</th></tr></thead>
+ <tbody>
+ <tr><td><span class="volume">10GB</span></td><td><span class="price">50,000</span></td><td>—</td></tr>
+ <tr><td><span class="volume">20GB</span></td><td><span class="price">100,000</span></td><td>—</td></tr>
+ <tr><td><span class="volume">30GB</span></td><td><span class="price">145,000</span></td><td>—</td></tr>
+ <tr><td><span class="volume">50GB</span></td><td><span class="price">240,000</span></td><td>—</td></tr>
+ <tr class="gold">
+ <td><span class="volume">100GB</span></td>
+ <td><span class="price">460,000</span><span class="old">480,000</span><span class="discount">۴.۱۷٪ تخفیف</span></td>
+ <td><span class="status">🔥 ویژه</span></td></tr>
+ <tr class="purple">
+ <td><span class="volume">150GB</span></td>
+ <td><span class="price">680,000</span><span class="old">720,000</span><span class="discount">۵.۵۶٪ تخفیف</span></td>
+ <td><span class="status">💎 اقتصادی</span></td></tr>
+ <tr class="red">
+ <td><span class="volume">200GB</span></td>
+ <td><span class="price">900,000</span><span class="old">960,000</span><span class="discount">۶.۲۵٪ تخفیف</span></td>
+ <td><span class="status">👑 حجم بالا</span></td></tr>
+ </tbody>
+ </table>
+</section>
+
+</div>
+
+<section class="notice">
+ <div class="notice-title">⚠️ نکات مهم سرویس مستقیم</div>
+ <div class="notice-content">
+  <div class="notice-main">
+   سرویس مستقیم برای شرایط عادی و شبکه‌هایی با پایداری مناسب طراحی شده است.
+   در صورت بروز محدودیت‌ها یا <strong>اختلالات شدید در شبکه</strong>،
+   ممکن است با <strong>کاهش سرعت، کندی اتصال یا حتی قطعی سرویس</strong>
+   مواجه شوید.
+  </div>
+  <div class="notice-list">
+   <ol>
+    <li>در شرایط اختلال شدید شبکه، تضمینی برای پایداری و کیفیت اتصال وجود ندارد.</li>
+    <li>ابتدا حجم تست تهیه کنید و کیفیت سرویس را در محل و منطقه جغرافیایی خود بررسی کنید.</li>
+    <li>این سرویس دارای IP ثابت و بدون ضریب مصرف است.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ از اعتماد و همراهی شما سپاسگزاریم ❤️
+ <div class="footer-brand">ParsCloud</div>
+ همراه مطمئن شما
+</footer>
+
+</div>
+</body>
+</html>
